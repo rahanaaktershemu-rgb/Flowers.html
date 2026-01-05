@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <title>Growing Flowers 🌸</title>
+    <style>
+      /* ===== RESET ===== */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      /* ===== BACKGROUND ===== */
+      body {
+        height: 100vh;
+        background: radial-gradient(circle at bottom, #0b2b3c, #020111);
+        display: flex;
+        justify-content: center;
+        align-items: flex-end;
+        overflow: hidden;
+        font-family: Arial, sans-serif;
+      }
+
+      /* ===== TEXT ===== */
+      .title {
+        position: absolute;
+        top: 40px;
+        color: white;
+        font-size: 24px;
+        opacity: 0.85;
+      }
+
+      /* ===== GARDEN ===== */
+      .garden {
+        position: relative;
+        width: 500px;
+        height: 400px;
+      }
+
+      /* ===== FLOWER STEM ===== */
+      .flower {
+        position: absolute;
+        bottom: 0;
+        width: 8px;
+        height: 0;
+        background: linear-gradient(#3cffb3, #1b8f5a);
+        animation: growStem 3s ease-out forwards;
+      }
+
+      .flower.one {
+        left: 120px;
+        animation-delay: 0s;
+      }
+
+      .flower.two {
+        left: 240px;
+        animation-delay: 0.6s;
+      }
+
+      .flower.three {
+        left: 360px;
+        animation-delay: 1.2s;
+      }
+
+      @keyframes growStem {
+        to {
+          height: 220px;
+        }
+      }
+
+      /* ===== LEAVES ===== */
+      .leaf {
+        position: absolute;
+        width: 45px;
+        height: 25px;
+        background: #2ecc71;
+        border-radius: 50px 0;
+        opacity: 0;
+        animation: leafGrow 1s forwards;
+      }
+
+      .leaf.left {
+        left: -45px;
+        transform: rotate(-30deg);
+      }
+
+      .leaf.right {
+        left: 8px;
+        transform: rotate(30deg) scaleX(-1);
+      }
+
+      @keyframes leafGrow {
+        to {
+          opacity: 1;
+        }
+      }
+
+      /* ===== FLOWER HEAD ===== */
+      .flower-head {
+        position: absolute;
+        top: -55px;
+        left: -36px;
+        width: 80px;
+        height: 80px;
+        opacity: 0;
+        animation: bloom 1.5s forwards;
+      }
+
+      @keyframes bloom {
+        from {
+          transform: scale(0);
+          opacity: 0;
+        }
+
+        to {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+
+      /* ===== PETALS ===== */
+      .petal {
+        position: absolute;
+        width: 36px;
+        height: 36px;
+        background: #b7fff3;
+        border-radius: 50%;
+        box-shadow: 0 0 12px rgba(183, 255, 243, 0.6);
+      }
+
+      .petal:nth-child(1) {
+        top: 0;
+        left: 22px;
+      }
+
+      .petal:nth-child(2) {
+        top: 22px;
+        left: 0;
+      }
+
+      .petal:nth-child(3) {
+        top: 22px;
+        right: 0;
+      }
+
+      .petal:nth-child(4) {
+        bottom: 0;
+        left: 22px;
+      }
+
+      /* ===== CENTER ===== */
+      .center {
+        position: absolute;
+        top: 26px;
+        left: 26px;
+        width: 28px;
+        height: 28px;
+        background: #ffd84d;
+        border-radius: 50%;
+        box-shadow: 0 0 15px #ffd84d;
+      }
+
+      /* ===== STARS ===== */
+      .star {
+        position: absolute;
+        width: 2px;
+        height: 2px;
+        background: white;
+        opacity: 0.8;
+        animation: twinkle 3s infinite;
+      }
+
+      @keyframes twinkle {
+
+        0%,
+        100% {
+          opacity: 0.2;
+        }
+
+        50% {
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="title">I build a few flowers using html 🌷</div>
+    <div class="garden">
+      <!-- FLOWER 1 -->
+      <div class="flower one">
+        <div class="leaf left" style="top:120px; animation-delay:2s"></div>
+        <div class="leaf right" style="top:150px; animation-delay:2.3s"></div>
+        <div class="flower-head" style="animation-delay:3s">
+          <div class="petal"></div>
+          <div class="petal"></div>
+          <div class="petal"></div>
+          <div class="petal"></div>
+          <div class="center"></div>
+        </div>
+      </div>
+      <!-- FLOWER 2 -->
+      <div class="flower two">
+        <div class="leaf left" style="top:130px; animation-delay:2.6s"></div>
+        <div class="leaf right" style="top:160px; animation-delay:2.9s"></div>
+        <div class="flower-head" style="animation-delay:3.6s">
+          <div class="petal"></div>
+          <div class="petal"></div>
+          <div class="petal"></div>
+          <div class="petal"></div>
+          <div class="center"></div>
+        </div>
+      </div>
+      <!-- FLOWER 3 -->
+      <div class="flower three">
+        <div class="leaf left" style="top:140px; animation-delay:3.2s"></div>
+        <div class="leaf right" style="top:170px; animation-delay:3.5s"></div>
+        <div class="flower-head" style="animation-delay:4.2s">
+          <div class="petal"></div>
+          <div class="petal"></div>
+          <div class="petal"></div>
+          <div class="petal"></div>
+          <div class="center"></div>
+        </div>
+      </div>
+    </div>
+    <script>
+      /* CREATE STARS */
+      for (let i = 0; i < 60; i++) {
+        const star = document.createElement("div");
+        star.className = "star";
+        star.style.top = Math.random() * window.innerHeight + "px";
+        star.style.left = Math.random() * window.innerWidth + "px";
+        star.style.animationDelay = Math.random() * 3 + "s";
+        document.body.appendChild(star);
+      }
+    </script>
+  </body>
+</html>
